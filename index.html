@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vaked.dev — the vaked ecosystem, one surface at a time</title>
+  <meta name="description" content="A flake-native capability graph, materialized across live surfaces — from language tooling to audio, agents, and ambient experiments.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="bg.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- nav -->
+    <nav class="nav">
+      <img class="nav__mark" src="assets/logo-mark.svg" alt="vaked">
+      <span class="nav__brand">vaked</span>
+      <div class="nav__links">
+        <a href="#surfaces">surfaces</a>
+        <a href="https://protocol.vaked.dev">protocol</a>
+        <a href="https://chat.vaked.dev">chat</a>
+        <a href="https://github.com/vaked" target="_blank" rel="noopener">github</a>
+        <a class="nav__cta" href="#surfaces">explore →</a>
+      </div>
+    </nav>
+
+    <!-- hero -->
+    <header class="hero">
+      <div>
+        <div class="hero__eyebrow">ONE GRAPH · <span data-total>—</span> SURFACES</div>
+        <h1 class="hero__title">The vaked ecosystem, one surface at a time.</h1>
+        <p class="hero__lede">A flake-native capability graph, materialized across <span data-total>—</span> live surfaces — from language tooling to audio, agents, and ambient experiments.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#surfaces">Explore surfaces →</a>
+          <a class="btn btn--ghost" href="https://github.com/vaked" target="_blank" rel="noopener">⭐ GitHub</a>
+        </div>
+        <div class="hero__verbs">declares · materializes · supervises · enforces · testifies · indexes · reveals</div>
+      </div>
+      <div class="hero__panel">
+        <img src="assets/hero-graph.svg" alt="vaked capability graph">
+      </div>
+    </header>
+
+    <!-- surfaces -->
+    <main id="surfaces" class="surfaces">
+      <div class="surfaces__head">
+        <h2>ALL SURFACES</h2>
+        <span id="surfaces-meta" class="surfaces__count">—</span>
+        <span id="surfaces-legend" class="surfaces__legend"></span>
+      </div>
+      <div id="groups"></div>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer__top">
+        <div class="footer__brandcol">
+          <div class="footer__brandrow">
+            <img class="footer__mark" src="assets/logo-mark.svg" alt="vaked">
+            <span class="footer__brand">vaked</span>
+          </div>
+          <p class="footer__tagline">A flake-native capability graph, materialized across live surfaces. One graph, many surfaces.</p>
+          <div class="footer__social">
+            <a class="footer__icon" href="https://github.com/vaked" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            </a>
+            <a class="footer__icon" href="https://chat.vaked.dev" aria-label="Chat" title="Chat">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1C4.13 1 1 3.69 1 7c0 1.54.68 2.94 1.8 4-.13 1.02-.6 1.94-1.2 2.6-.1.11-.03.29.12.29 1.35 0 2.5-.5 3.3-1.05.86.26 1.8.41 2.78.41 3.87 0 7-2.69 7-6S11.87 1 8 1z"/></svg>
+            </a>
+            <a class="footer__icon" href="https://protocol.vaked.dev" aria-label="Protocol spec" title="Protocol">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 1h6l4 4v10a1 1 0 01-1 1H4a1 1 0 01-1-1V2a1 1 0 011-1zm5 1v4h4L9 2zM5 8h6v1H5V8zm0 3h6v1H5v-1z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer__col" aria-label="core · infra">
+          <h4>core · infra</h4>
+          <ul>
+            <li><a href="https://vaked.dev">vaked</a></li>
+            <li><a href="https://protocol.vaked.dev">protocol</a></li>
+            <li><a href="https://kompress.vaked.dev">kompress</a></li>
+            <li><a href="https://pond.vaked.dev">pond</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="agents · comms">
+          <h4>agents · comms</h4>
+          <ul>
+            <li><a href="https://chat.vaked.dev">chat</a></li>
+            <li><a href="https://inbox.vaked.dev">inbox</a></li>
+            <li><a href="https://bridge.vaked.dev">bridge</a></li>
+            <li><a href="https://us.vaked.dev">us</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="audio · music">
+          <h4>audio · music</h4>
+          <ul>
+            <li><a href="https://beat.vaked.dev">beat</a></li>
+            <li><a href="https://jam.vaked.dev">jam</a></li>
+            <li><a href="https://music.vaked.dev">music</a></li>
+            <li><a href="https://radio.vaked.dev">radio</a></li>
+            <li><a href="https://riva.vaked.dev">riva</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="visual · ambient · lab">
+          <h4>visual · lab</h4>
+          <ul>
+            <li><a href="https://art.vaked.dev">art</a></li>
+            <li><a href="https://garden.vaked.dev">garden</a></li>
+            <li><a href="https://ocean.vaked.dev">ocean</a></li>
+            <li><a href="https://breath.vaked.dev">breath</a></li>
+            <li><a href="https://lab.vaked.dev">lab</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bar">
+        <span>© 2026 vaked.dev</span>
+        <span class="sep">·</span>
+        <span>flake-native capability graph</span>
+        <span class="sep">·</span>
+        <span>23 surfaces · 6 tracks</span>
+        <div class="footer__bar-links">
+          <a href="https://github.com/vaked" target="_blank" rel="noopener">github</a>
+          <a href="https://github.com/vaked/vaked" target="_blank" rel="noopener">source</a>
+          <a href="https://protocol.vaked.dev">protocol</a>
+          <a href="#surfaces">surfaces</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

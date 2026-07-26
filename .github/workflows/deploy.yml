@@ -1,0 +1,23 @@
+name: deploy
+# Push-to-deploy for the vaked.dev hub (CF Pages project "vaked").
+# Static, no build — assemble a clean dir and ship it. Source of truth = this repo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble site (no build — copy the real files)
+        run: |
+          rm -rf _site && mkdir _site
+          cp -r index.html app.js bg.js styles.css assets _site/
+      - name: deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=vaked --branch=main
