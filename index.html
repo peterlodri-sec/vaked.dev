@@ -22,6 +22,7 @@
   .tooltip .theme{padding:2px 8px;border-radius:8px;background:rgba(162,155,254,.1);display:inline-block;margin-top:6px;font-size:10px}
   .info-bar{position:fixed;bottom:0;left:0;right:0;padding:8px 24px;background:linear-gradient(0deg,rgba(10,11,13,.95),transparent);display:flex;justify-content:space-between;font-size:10px;color:#636e72;z-index:1}
   .info-bar a{color:#6c5ce7;text-decoration:none}
+  .info-bar kbd{background:rgba(162,155,254,.1);border:1px solid rgba(162,155,254,.15);border-radius:3px;padding:1px 5px;font-family:inherit;font-size:9px}
   .quant-burst{position:fixed;pointer-events:none;z-index:5;width:4px;height:4px;background:#a29bfe;border-radius:50%;opacity:0;animation:burst 3s ease-out infinite}
   @keyframes burst{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(8) translateY(-40px)}}
 </style>
@@ -141,7 +142,7 @@ fn fs(@builtin(position) fc: vec4<f32>) -> @location(0) vec4<f32> {
   <div id="tooltip" class="tooltip"></div>
   <div class="info-bar">
     <span>74 nodes · 40 edges · 4 orgs · peterlodri-sec ⊕ 8b-is ⊕ entropy-om ⊕ crabcc-labs</span>
-    <span>drag · scroll · <a href="repos.json" target="_blank">json</a></span>
+    <span>drag · scroll · <a href="repos.json" target="_blank">json</a> · <kbd>X</kbd> waves · <kbd>Z</kbd> zoom out</span>
   </div>
 </div>
 
@@ -177,12 +178,23 @@ d3.json('repos.json').then(data => {
     .force('center', d3.forceCenter(w/2, h/2).strength(.03))
     .force('collide', d3.forceCollide(d => d.size*2.8));
 
+  <!-- glow filter for edges -->
+  <defs>
+    <filter id="edge-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g class="zoom-layer">
+
   const link = g.append('g').selectAll('line')
     .data(links).join('line')
     .attr('stroke', d => COLORS[nodes.find(n => n.id===d.source.id||n.id===d.source)?.theme || 'tools'])
-    .attr('stroke-opacity', .15)
-    .attr('stroke-width', d => d.type==='powers'?2: d.type==='deploys'?1.8:.8)
-    .attr('stroke-dasharray', d => d.type==='inspired-by'?'4,4': d.type==='resonates'?'2,6':null);
+    .attr('stroke-opacity', .35)
+    .attr('stroke-width', d => d.type==='powers'?3: d.type==='deploys'?2.5: d.type==='quant-backend'?2:1.5)
+    .attr('stroke-dasharray', d => d.type==='inspired-by'?'5,3': d.type==='resonates'?'3,5': d.type==='signal-chain'?'8,3':null)
+    .attr('filter', 'url(#edge-glow)')
+    .style('mix-blend-mode', 'screen');
 
   const node = g.append('g').selectAll('g')
     .data(nodes).join('g')
@@ -190,20 +202,20 @@ d3.json('repos.json').then(data => {
       .on('drag', (e,d) => {d.fx=e.x; d.fy=e.y;})
       .on('end', (e,d) => {if(!e.active) sim.alphaTarget(0); d.fx=null; d.fy=null;}));
 
-  // Glow
+  <!-- Glow -->
   node.append('circle')
-    .attr('r', d => d.size*2.2)
+    .attr('r', d => d.size*2.8)
     .attr('fill', d => COLORS[d.theme])
-    .attr('opacity', .08);
+    .attr('opacity', .15);
 
   // Node
   node.append('circle')
-    .attr('r', d => d.size*1.4)
+    .attr('r', d => d.size*1.6)
     .attr('fill', d => COLORS[d.theme])
     .attr('stroke', d => COLORS[d.theme])
-    .attr('stroke-width', 1.5)
-    .attr('stroke-opacity', .4)
-    .attr('opacity', .85);
+    .attr('stroke-width', 2)
+    .attr('stroke-opacity', .6)
+    .attr('opacity', .9);
 
   // Label
   node.append('text')
@@ -249,6 +261,18 @@ d3.json('repos.json').then(data => {
       setTimeout(() => b.remove(), 3000);
     }
   }, 2000);
+
+  // Keyboard controls
+  let wavesOn = true;
+  document.addEventListener('keydown', e => {
+    if(e.key === 'x' || e.key === 'X'){
+      wavesOn = !wavesOn;
+      document.getElementById('q-bg-canvas').style.display = wavesOn ? 'block' : 'none';
+    }
+    if(e.key === 'z' || e.key === 'Z'){
+      svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+    }
+  });
 });
 </script>
 </body>
