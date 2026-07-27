@@ -157,9 +157,13 @@ const COLORS = {
 
 const w = window.innerWidth, h = window.innerHeight;
 const svg = d3.select('body').append('svg')
-  .attr('width', w).attr('height', h).style('position','fixed').style('z-index','2');
+  .attr('width', w).attr('height', h)
+  .style('position','fixed')
+  .style('top','0')
+  .style('left','0')
+  .style('z-index','2');
 
-  const g = svg.append('g');
+const g = svg.append('g');
 
   // Edge glow filter
   const defs = svg.append('defs');
@@ -202,27 +206,29 @@ d3.select('#reset').on('click', () => svg.transition().duration(500).call(zoom.t
       .on('end', (e,d) => {if(!e.active) sim.alphaTarget(0); d.fx=null; d.fy=null;}));
 
   node.append('circle')
-    .attr('r', d => d.size*2.8)
+    .attr('r', d => d.size*3)
     .attr('fill', d => COLORS[d.theme])
-    .attr('opacity', .15);
+    .attr('opacity', 0.95)
+    .attr('stroke', '#fff')
+    .attr('stroke-width', 1.5);
 
-  // Node
   node.append('circle')
-    .attr('r', d => d.size*1.6)
+    .attr('r', d => d.size*1.8)
     .attr('fill', d => COLORS[d.theme])
-    .attr('stroke', d => COLORS[d.theme])
+    .attr('stroke', '#fff')
     .attr('stroke-width', 2)
-    .attr('stroke-opacity', .6)
-    .attr('opacity', .9);
+    .attr('stroke-opacity', 0.8)
+    .attr('opacity', 1);
 
-  // Label
   node.append('text')
     .text(d => d.label)
     .attr('x', d => d.size*2.4)
     .attr('y', 4)
-    .attr('fill', '#8395a7')
-    .attr('font-size', d => Math.max(8, d.size*.9))
-    .attr('font-family', 'JetBrains Mono, monospace');
+    .attr('fill', '#dfe6e9')
+    .attr('font-size', d => Math.max(10, d.size*1.1))
+    .attr('font-family', 'JetBrains Mono, monospace')
+    .attr('font-weight', '700')
+    .attr('text-shadow', '0 0 3px rgba(0,0,0,0.8)');
 
   // Org dot
   node.append('circle')
