@@ -177,8 +177,8 @@ d3.select('#reset').on('click', () => svg.transition().duration(500).call(zoom.t
 
 // Load & render
 {
-  const links = data.links.map(d => Object.assign({}, d));
-  const nodes = data.nodes.map(d => Object.assign({}, d));
+  const links = REPO_DATA.links.map(d => Object.assign({}, d));
+  const nodes = REPO_DATA.nodes.map(d => Object.assign({}, d));
 
   const sim = d3.forceSimulation(nodes)
     .force('link', d3.forceLink(links).id(d => d.id).distance(d => 80 + d.source.size*4 + d.target.size*4))
